@@ -1,3 +1,5 @@
+
+@charset "UTF-8";
 @import 'layout';
 @import 'blog';
 @import 'formulaire';
@@ -162,7 +164,7 @@ img {
     height: 85vh;
     margin-top: 0;
     padding-top: 90px;
-    background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('../images/hero.png');
+    background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('/images/hero.png');
     background-size: cover;
     background-position: center;
     display: flex;
