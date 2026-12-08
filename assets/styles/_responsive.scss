@@ -1,0 +1,366 @@
+// =============================================================
+// Responsive : tablettes (≤ 1024px) et téléphones (≤ 768px / ≤ 480px)
+// Importé en dernier dans app.scss pour surcharger les styles desktop.
+// =============================================================
+
+// Bouton burger : masqué sur grand écran
+.header .menu-toggle {
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    gap: 6px;
+    width: 44px;
+    height: 44px;
+    padding: 8px;
+    background: none;
+    border: none;
+    cursor: pointer;
+
+    span {
+        display: block;
+        width: 100%;
+        height: 3px;
+        border-radius: 3px;
+        background-color: $text-dark;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    &.is-open span:nth-child(1) { transform: translateY(9px) rotate(45deg); }
+    &.is-open span:nth-child(2) { opacity: 0; }
+    &.is-open span:nth-child(3) { transform: translateY(-9px) rotate(-45deg); }
+}
+
+// ---------- Tablettes et petits portables ----------
+@media (max-width: 1200px) {
+    .header {
+        padding: 15px 30px;
+
+        .nav-container { margin-left: 0; width: 100%; }
+        .nav-menu { gap: 30px; }
+    }
+
+    .footer .footer-container {
+        padding-left: 0;
+        gap: 40px;
+    }
+}
+
+@media (max-width: 1024px) {
+    // Navigation repliée dans un menu burger
+    .header {
+        .menu-toggle { display: flex; }
+
+        .nav-menu {
+            display: none;
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            flex-direction: column;
+            gap: 0;
+            padding: 10px 0 20px;
+            background-color: $accent-pink;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+
+            &.is-open { display: flex; }
+
+            li { width: 100%; text-align: center; }
+
+            a {
+                display: block;
+                padding: 12px 20px;
+                font-size: 1.2rem;
+            }
+
+            .btn-header-cta {
+                display: inline-block;
+                margin: 10px 0 0;
+            }
+        }
+    }
+
+    .hero-content {
+        h1 { font-size: 3.2rem; }
+        p { font-size: 1.4rem; }
+    }
+
+    .presentation {
+        .text-image-wrapper {
+            flex-direction: column;
+            align-items: center;
+
+            .image-side {
+                flex: none;
+                width: 100%;
+                max-width: 380px;
+            }
+        }
+
+        .button-row {
+            position: static;
+            width: 100%;
+            margin-top: 30px;
+        }
+
+        .little-decorations,
+        .little-decorations-2 { display: none; }
+    }
+
+    .a-propos .text-img {
+        grid-template-columns: 1fr;
+        row-gap: 50px;
+        justify-items: center;
+
+        .left-column,
+        .right-column { max-width: 600px; width: 100%; }
+    }
+
+    .services .services-grid {
+        flex-wrap: wrap;
+        gap: 40px;
+        padding: 40px 20px;
+    }
+
+    .rdv-section .rdv-container {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .footer .footer-container {
+        flex-wrap: wrap;
+
+        .footer-column { flex: 1 1 200px; }
+    }
+
+    // Pages de prestation : les règles de _service-details.scss (992px)
+    // ne s'appliquaient pas car moins spécifiques que .prestation-detail …
+    .prestation-detail {
+        .prestation-hero {
+            flex-direction: column;
+            text-align: center;
+        }
+
+        .prestation-info {
+            grid-template-columns: 1fr;
+            gap: 3rem;
+        }
+
+        .prestation-info__prices { max-width: 100%; }
+    }
+
+    // Blog : mosaïque à 7 colonnes → 2 colonnes, cartes catégories → 2 colonnes
+    .latest-news__grid {
+        grid-template-columns: repeat(2, 1fr);
+        grid-template-rows: none;
+        grid-auto-rows: 220px;
+    }
+
+    .latest-news__item:nth-child(n) {
+        grid-column: auto;
+        grid-row: auto;
+    }
+
+    .latest-news__item:nth-child(1) { grid-column: 1 / -1; }
+
+    .my-tips .category__grid { grid-template-columns: repeat(2, 1fr); }
+
+    .prestation-detail .prestation-gallery {
+        grid-template-columns: repeat(2, 1fr);
+        padding: 0 16px;
+    }
+
+    // Page contact : formulaire pleine largeur, bulles en dessous
+    .contact-split-universe .split-container {
+        grid-template-columns: 1fr;
+        gap: 40px;
+    }
+
+    .zone-actions {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 16px;
+    }
+}
+
+// ---------- Téléphones ----------
+@media (max-width: 768px) {
+    body { padding-top: 76px; }
+
+    // Barre d'accessibilité : plus compacte, en bas à droite, sous le menu ouvert
+    .a11y-toolbar {
+        top: auto;
+        bottom: 16px;
+        right: 12px;
+        z-index: 900;
+        gap: 8px;
+        padding: 8px;
+
+        button {
+            width: 36px;
+            height: 36px;
+            font-size: 0.9rem;
+        }
+    }
+
+    .header {
+        padding: 10px 16px;
+        .logo img { height: 52px; }
+    }
+
+    .hero {
+        height: auto;
+        min-height: 75vh;
+        padding: 60px 16px 40px;
+    }
+
+    .hero-content {
+        h1 { font-size: 2.3rem; }
+        p { font-size: 1.15rem; margin-bottom: 20px; }
+
+        .hero-buttons {
+            flex-direction: column;
+            align-items: flex-start;
+            margin-top: 30px;
+        }
+    }
+
+    // Boutons : plus de padding horizontal énorme
+    .btn,
+    .btn--outline,
+    .btn--outline1,
+    .btn--dark {
+        padding: 14px 28px;
+        font-size: 1rem;
+        max-width: 100%;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .btn-rdv,
+    .rdv-section .center-btn a.btn-rdv {
+        padding: 16px 32px;
+        font-size: 1.15rem;
+        max-width: 100%;
+        text-align: center;
+    }
+
+    .section-header-dark {
+        padding: 25px 16px;
+        margin-bottom: 40px;
+        h2 { font-size: 1.6rem; }
+    }
+
+    .presentation .presentation-content { padding: 0 16px; }
+
+    .a-propos {
+        padding: 60px 16px;
+
+        .apropos-contact-item {
+            flex-wrap: wrap;
+            span { white-space: normal; }
+        }
+    }
+
+    .actualites .news-grid {
+        grid-template-columns: 1fr;
+        padding: 0 16px;
+    }
+
+    .checkerboard-grid {
+        grid-template-columns: 1fr;
+
+        .review-text { padding: 40px 24px; }
+        // Garder l'alternance texte / photo lisible en une colonne
+        .review-img img { max-height: 320px; }
+    }
+
+    .rdv-section {
+        .rdv-container { padding: 40px 16px; gap: 40px; }
+
+        .rdv-map .simple-map-link .map-hint {
+            white-space: normal;
+            width: 90%;
+        }
+
+        .rdv-steps {
+            width: 100%;
+
+            .rdv-step {
+                border-radius: 40px;
+                padding: 10px 20px 10px 10px;
+                .step-icon { width: 60px; }
+            }
+        }
+    }
+
+    .footer {
+        padding: 40px 16px;
+
+        .footer-container {
+            flex-direction: column;
+            gap: 30px;
+        }
+
+        .footer-column { flex: none; width: 100%; }
+    }
+
+    // Pages de prestation
+    .prestation-detail {
+        .container,
+        .container-nav { padding: 0 16px; }
+
+        .prestation-hero {
+            gap: 2rem;
+            margin: 2rem 0 4rem;
+            padding: 0;
+
+            &__content { width: 100%; }
+            &__content h1 { font-size: 2.4rem; overflow-wrap: anywhere; }
+
+            &__image img { height: 280px; width: 100%; object-fit: cover; }
+        }
+
+        .prestation-info {
+            gap: 2rem;
+            margin: 2rem auto 4rem !important;
+        }
+
+        .prestation-info__prices {
+            width: 100%;
+            min-width: 0;
+            padding: 2rem 1.25rem;
+            border-radius: 28px;
+
+            .price-item {
+                gap: 12px;
+                p { min-width: 0; }
+                span { flex-shrink: 0; white-space: nowrap; }
+            }
+        }
+    }
+
+    // Page contact : bulles décoratives contenues dans l'écran
+    .bubble-side {
+        height: 300px !important;
+        overflow: hidden;
+
+        .b-main { width: 160px !important; height: 160px !important; }
+        .g-2 { width: 120px !important; height: 120px !important; }
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-content h1 { font-size: 2rem; }
+
+    .latest-news__grid { grid-template-columns: 1fr; }
+    .my-tips .category__grid { grid-template-columns: 1fr; }
+
+    .prestation-detail .prestation-gallery {
+        grid-template-columns: 1fr;
+
+        .gallery-item img { height: 240px; }
+    }
+
+    .services .services-grid { gap: 24px; }
+}

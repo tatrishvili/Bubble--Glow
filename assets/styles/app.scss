@@ -133,7 +133,7 @@ img {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        width: 100%;
+        width: calc(100% - 135px); // la marge gauche ne doit pas pousser le bouton hors écran
         max-width: 1800px;
         margin-left: 135px;
     }
@@ -805,3 +805,6 @@ img {
     white-space: nowrap;
     border: 0;
 }
+
+// Responsive : importé en dernier pour surcharger les styles desktop
+@import 'responsive';
