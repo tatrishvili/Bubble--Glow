@@ -1,3 +1,5 @@
+
+@charset "UTF-8";
 @import 'layout';
 @import 'blog';
 @import 'formulaire';
@@ -131,7 +133,7 @@ img {
         display: flex;
         justify-content: space-between;
         align-items: center;
-        width: 100%;
+        width: calc(100% - 135px); // la marge gauche ne doit pas pousser le bouton hors écran
         max-width: 1800px;
         margin-left: 135px;
     }
@@ -162,7 +164,7 @@ img {
     height: 85vh;
     margin-top: 0;
     padding-top: 90px;
-    background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('../images/hero.png');
+    background-image: linear-gradient(rgba(0,0,0,0.1), rgba(0,0,0,0.1)), url('/images/hero.png');
     background-size: cover;
     background-position: center;
     display: flex;
@@ -803,3 +805,6 @@ img {
     white-space: nowrap;
     border: 0;
 }
+
+// Responsive : importé en dernier pour surcharger les styles desktop
+@import 'responsive';

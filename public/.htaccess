@@ -3,3 +3,19 @@
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^(.*)$ index.php [QSA,L]
 </IfModule>
+
+# Back-office : accès réservé (authentification HTTP Basic)
+# Couvre /backoffice, ses routes POST (validation / annulation)
+# et la variante /index.php/backoffice.
+<If "%{REQUEST_URI} =~ m#^/+(index[.]php/+)?backoffice#i">
+    AuthType Basic
+    AuthName "Back-office Bubble & Glow"
+    AuthBasicProvider file
+    AuthUserFile "/home/mmi24g15/htpassword.mmi"
+    Require valid-user
+</If>
+
+# Fichier de diagnostic PHP : jamais accessible publiquement
+<Files "info.php">
+    Require all denied
+</Files>
