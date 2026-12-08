@@ -103,7 +103,7 @@ final class ReservationController extends AbstractController
 
         // Prevent direct access
         if (!$flashBag->has('reservation_created')) {
-            return $this->redirectToRoute('home'); // or another safe page
+            return $this->redirectToRoute('app_accueil'); // accès direct : retour à l'accueil
         }
 
         return $this->render('reservation/confirmation.html.twig', [

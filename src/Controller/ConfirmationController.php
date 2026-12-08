@@ -8,11 +8,12 @@ use Symfony\Component\Routing\Attribute\Route;
 
 final class ConfirmationController extends AbstractController
 {
+    // Ancienne page : son gabarit (confirmation/backoffice.html.twig) n'existe pas et
+    // provoquait une erreur 500. La vraie confirmation de réservation est
+    // /reservation/confirmation ; cette adresse renvoie donc vers l'accueil.
     #[Route('/confirmation', name: 'app_confirmation')]
     public function index(): Response
     {
-        return $this->render('confirmation/backoffice.html.twig', [
-            'controller_name' => 'ConfirmationController',
-        ]);
+        return $this->redirectToRoute('app_accueil');
     }
 }
